@@ -31,3 +31,14 @@ def transcribe(audio_path: Path) -> list[dict]:
                 "confidence": round(w.probability, 3),
             })
     return words
+
+
+if __name__ == "__main__":
+    audio_file = Path(__file__).resolve().parent.parent / "data" / "recorded_audio.wav"
+
+    words = transcribe(audio_file)
+
+    print("\nTranscript:", " ".join(w["word"] for w in words))
+    print()
+    for w in words:
+        print(f"{w['word']:<12} {w['start']:>5}s - {w['end']:>5}s   confidence={w['confidence']}")
