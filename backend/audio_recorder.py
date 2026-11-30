@@ -17,16 +17,14 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 OUTPUT_FILE = OUTPUT_DIR / "recorded_audio.wav"
 
 
-def record_audio():
-
-    print("\nWelcome to SpeakRight!")
-    print("Get ready to record your voice.")
+def record_audio(duration: int = DURATION) -> Path | None:
+    print("\nGet ready to record your voice.")
 
     try:
-        print("\nRecording started... Speak now!")
+        print(f"\nRecording started... Speak now for {duration} seconds!")
 
         audio = sd.rec(
-            int(DURATION * SAMPLE_RATE),
+            int(duration * SAMPLE_RATE),
             samplerate=SAMPLE_RATE,
             channels=CHANNELS,
             dtype="float32"
@@ -40,8 +38,11 @@ def record_audio():
 
         print(f"Audio saved successfully: {OUTPUT_FILE}")
 
+        return OUTPUT_FILE
+
     except Exception as e:
         print(f"Recording failed: {e}")
+        return None
 
 
 if __name__ == "__main__":
