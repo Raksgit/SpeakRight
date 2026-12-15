@@ -1,0 +1,21 @@
+
+# Machine-learning dependencies for SpeakRight.
+# Kept separate from requirements.txt so the application install stays light.
+#
+# Install:   pip install -r requirements-ml.txt
+# Verify:    python ml/check_environment.py
+#
+# Versions are intentionally unpinned until the first successful install;
+# then pin them (see docs/architecture.md, milestone 1).
+
+librosa
+numpy
+pandas
+scikit-learn
+matplotlib
+tqdm
+pyyaml
+jiwer
+psutil
+torch
+torchaudio
