@@ -52,7 +52,7 @@
 
 ## Development Notes
 
-The project will initially use pretrained deep learning models. Custom model development and fine-tuning will be explored as the project progresses.
+The project uses pretrained models for speech recognition. Custom deep learning model development and training will be carried out for pronunciation assessment as the project progresses.
 
 ## MVP Backend
 
@@ -73,3 +73,28 @@ The project will initially use pretrained deep learning models. Custom model dev
 - CNN-BiLSTM and unidirectional LSTM planned as ablations.
 - Primary dataset: speechocean762; secondary: L2-ARCTIC.
 - Full plan: docs/architecture.md
+
+## Milestone 1 – ML Dependencies and Environment Setup
+
+**Status:** Completed
+
+- Added requirements-ml.txt for machine learning dependencies.
+- Created ml/check_environment.py for environment verification.
+- Installed PyTorch, Torchaudio, Librosa and supporting libraries.
+- Verified the Python 3.13.6 environment.
+- Passed Librosa log-Mel feature extraction smoke test.
+- Passed PyTorch BiLSTM forward pass smoke test.
+- Passed Jiwer Word Error Rate (WER) calculation smoke test.
+- Confirmed CPU-based training environment.
+
+## Milestone 2 – Librosa Feature Extraction
+
+**Status:** Pending Real Test Verification
+
+- Implemented Log-Mel spectrogram feature extraction using Librosa.
+- Implemented MFCC feature extraction with optional delta features.
+- Added per-utterance mean and variance normalization.
+- Added input validation and FeatureExtractionError handling.
+- Added 15 unit tests for feature extraction.
+
+**Note:** The 15 new tests have been logically checked using stand-in functions. Real Librosa test execution is pending verification on the local machine.
