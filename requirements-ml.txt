@@ -5,7 +5,7 @@
 # Verify:    python ml/check_environment.py
 #
 # Pinned to the versions verified by ml/check_environment.py
-# (Python 3.13, Windows, CPU only). tqdm and pyyaml are not pinned yet.
+# (Python 3.13, Windows, CPU only). pyarrow, tqdm and pyyaml are not pinned yet.
 
 librosa==1.0.0
 numpy==2.5.4
@@ -16,5 +16,6 @@ jiwer==4.0.0
 psutil==7.2.2
 torch==2.15.0
 torchaudio==2.11.1
+pyarrow
 tqdm
 pyyaml
